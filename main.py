@@ -18,9 +18,13 @@ LINE = (
 def main() -> None:
     assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars, must be 1-199"
     assert LINE.strip() == LINE and LINE.strip(), "line must not be blank"
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
+    assert open("/output/entry.txt", encoding="utf-8").read() == LINE, (
+        "entry.txt must contain exactly the entry line, no trailing newline"
+    )
     print(LINE)
 
 
